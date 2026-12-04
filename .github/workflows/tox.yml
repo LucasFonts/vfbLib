@@ -20,7 +20,7 @@ jobs:
           python-version: ${{ matrix.python }}
 
       - name: Install the project with test dependencies
-        run: uv sync -p ${{ matrix.python-version }} --managed-python --locked --group test
+        run: uv sync --locked --group test
 
       - name: Install tox
         run: uv tool install tox --with tox-uv --with tox-gh
