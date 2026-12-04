@@ -8,7 +8,7 @@ from vfbLib.vfb.vfb import Vfb
 empty_vfb_path = Path(__file__).parent.parent / "Data" / "empty_522.vfb"
 
 
-class VfbGlyphTest(TestCase):
+class VfbTest(TestCase):
     def test_read_from_file(self) -> None:
         vfb = Vfb(empty_vfb_path)
         assert isinstance(vfb, Vfb)
@@ -55,3 +55,31 @@ class VfbGlyphTest(TestCase):
         out = BytesIO()
         vfb.write_bytes(out)
         out.seek(0)
+
+    # dict-like access to glyphs
+
+    def test_vfb_contains(self) -> None:
+        vfb_path = Path(__file__).parent.parent / "Data" / "ComicJensPro-Regular.vfb"
+        vfb = Vfb(vfb_path)
+        assert ".notdef" in vfb
+
+    def test_vfb_getitem(self) -> None:
+        vfb_path = Path(__file__).parent.parent / "Data" / "ComicJensPro-Regular.vfb"
+        vfb = Vfb(vfb_path)
+        vfb.decompile()
+        a = vfb["a"]
+        assert a.entry is not None
+        assert a.entry.data is not None
+        assert "name" in a.entry.data
+        assert a.entry.data["name"] == "a"
+
+    def test_vfb_items(self) -> None:
+        vfb_path = Path(__file__).parent.parent / "Data" / "ComicJensPro-Regular.vfb"
+        vfb = Vfb(vfb_path)
+        name, glyph = next(iter(vfb.items()))
+        assert name == ".notdef"
+
+    def test_vfb_keys(self) -> None:
+        vfb_path = Path(__file__).parent.parent / "Data" / "ComicJensPro-Regular.vfb"
+        vfb = Vfb(vfb_path)
+        assert next(iter(vfb.keys())) == ".notdef"

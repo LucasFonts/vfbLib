@@ -33,7 +33,8 @@ class VfbGlyph:
         self._parent = parent
         self._glyph: UfoMasterGlyph | None = None
         self.master_index = 0
-        self.empty()
+        if entry.data is None:
+            self.empty()
 
     # UFO/cu2qu compatibility
 
